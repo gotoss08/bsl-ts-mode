@@ -5,6 +5,8 @@
 Emacs major mode for 1C:Enterprise modules (BSL, `.bsl`) and OneScript (`.os`),
 built on tree-sitter.
 
+![A module with a highlighted query](examples/screenshot.png)
+
 - **Highlighting** of BSL in Russian and English, in any letter case.
 - **Queries inside strings** are highlighted as queries: keywords, functions,
   `&Parameters`.
