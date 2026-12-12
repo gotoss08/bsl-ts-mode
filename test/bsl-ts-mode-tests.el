@@ -102,6 +102,7 @@ EndProcedure
     (should (eq (bsl-ts-tests--face "Остаток") 'font-lock-function-name-face))
     (should (eq (bsl-ts-tests--face "// комм") 'font-lock-comment-face))
     (should (eq (bsl-ts-tests--face "ЕСЛИ") 'font-lock-keyword-face))
+    (should (eq (bsl-ts-tests--face "И Склад") 'font-lock-keyword-face))
     (should (eq (bsl-ts-tests--face "Выполнить") 'font-lock-keyword-face))
     ;; Starts like a query, but is an ordinary string.
     (should (eq (bsl-ts-tests--face "ВЫБРАТЬСЯ") 'font-lock-string-face))))
@@ -111,6 +112,8 @@ EndProcedure
     (font-lock-ensure)
     (should (eq (bsl-ts-tests--face "ВЫБРАТЬ") 'font-lock-keyword-face))
     (should (eq (bsl-ts-tests--face "СУММА") 'font-lock-builtin-face))
+    (should (eq (bsl-ts-tests--face "(") 'default))
+    (should (eq (bsl-ts-tests--face ")") 'default))
     (should (eq (bsl-ts-tests--face "&Товар") 'font-lock-variable-name-face))
     (should (eq (bsl-ts-tests--face "&Ссылка") 'font-lock-variable-name-face))))
 

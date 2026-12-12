@@ -112,6 +112,18 @@ then `bsl-language-server' from PATH."
      beg (save-excursion (goto-char beg) (skip-syntax-forward "w") (point))
      'font-lock-keyword-face override start end)))
 
+(defun bsl-ts--fontify-aggregate (node override start end &rest _)
+  "Highlight the aggregate function name NODE.
+The node includes the opening parenthesis.  OVERRIDE, START, END as in
+`treesit-font-lock-rules'."
+  (let* ((beg (treesit-node-start node))
+         (name-end (save-excursion
+                     (goto-char beg) (skip-syntax-forward "w_") (point))))
+    (treesit-fontify-with-override
+     beg name-end 'font-lock-builtin-face override start end)
+    (treesit-fontify-with-override
+     name-end (treesit-node-end node) 'default override start end)))
+
 (defun bsl-ts--fontify-query-parameters (node _override start end &rest _)
   "Highlight &Параметр in the query literal NODE between START and END."
   (save-excursion
@@ -166,7 +178,10 @@ Tree-sitter predicates in Emacs are case-sensitive."
       (REMOVEHANDLER_KEYWORD) (RETURN_KEYWORD) (THEN_KEYWORD) (TO_KEYWORD)
       (TRY_KEYWORD) (VAL_KEYWORD) (VAR_KEYWORD) (WHILE_KEYWORD)]
      @font-lock-keyword-face
-     (execute_statement) @bsl-ts--fontify-first-word)
+     (execute_statement) @bsl-ts--fontify-first-word
+     ;; И, ИЛИ, НЕ come as operators.
+     ((operator) @font-lock-keyword-face
+      (:match "\\`[[:alpha:]]" @font-lock-keyword-face)))
 
    :language 'bsl
    :feature 'preprocessor
@@ -233,9 +248,14 @@ Tree-sitter predicates in Emacs are case-sensitive."
      @font-lock-type-face
      [(FALSE_KEYWORD) (NULL_KEYWORD) (TRUE_KEYWORD) (UNDEFINED_KEYWORD)]
      @font-lock-constant-face
-     [(identifier) (dotted_identifier) (REFERENCE_KEYWORD)] @default
+     [(identifier) (dotted_identifier) (REFERENCE_KEYWORD)
+      (comparison_operator) (arithmetic_operator) (sign_operator)
+      "(" ")" ";" "." ","]
+     @default
+     (not_operator) @font-lock-keyword-face
      (function_call name: (identifier) @font-lock-builtin-face)
-     (aggregate_function name: (aggregate_function_name) @font-lock-builtin-face)
+     (aggregate_function name: (aggregate_function_name)
+                         @bsl-ts--fontify-aggregate)
      [(number) (date) (date_time_literal)] @font-lock-number-face
      (string) @font-lock-string-face
      (bsl_string_continuation) @font-lock-delimiter-face
