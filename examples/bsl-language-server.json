@@ -1,0 +1,38 @@
+{
+  "$schema": "https://1c-syntax.github.io/bsl-language-server/configuration/schema.json",
+  "diagnostics": {
+    "parameters": {
+      "Typo": false,
+      "LineLength": false,
+      "MagicNumber": false,
+      "SpaceAtStartComment": false,
+      "MissingSpace": false,
+      "ConsecutiveEmptyLines": false,
+      "IncorrectLineBreak": false,
+      "CanonicalSpellingKeywords": false,
+      "CommentedCode": false,
+      "CodeOutOfRegion": false,
+      "NonStandardRegion": false,
+      "EmptyRegion": false,
+      "CommonModuleMissingAPI": false,
+      "MissingParameterDescription": false,
+      "MissingReturnedValueDescription": false,
+      "PublicMethodsDescription": false,
+      "NestedFunctionInParameters": false,
+      "DuplicateStringLiteral": false,
+      "IfElseIfEndsWithElse": false,
+      "NumberOfValuesInStructureConstructor": false,
+      "NestedConstructorsInStructureDeclaration": false,
+      "RedundantAccessToObject": false,
+      "CognitiveComplexity": false,
+      "CyclomaticComplexity": false,
+      "IfConditionComplexity": false,
+      "NestedStatements": false,
+      "MethodSize": false,
+      "NumberOfParams": false,
+      "NumberOfOptionalParams": false,
+      "InvalidCharacterInFile": false,
+      "CommonModuleInvalidType": false
+    }
+  }
+}
